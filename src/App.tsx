@@ -14,7 +14,7 @@ import { memo, useEffect } from 'react'
 import { Toaster, toast } from 'react-hot-toast'
 
 const NUMBER_OF_WORDS = 10
-const NUMBER_OF_TIMER = 10
+const NUMBER_OF_TIMER = 120
 
 const App = () => {
   const { words, updateWords } = useWords(NUMBER_OF_WORDS)
