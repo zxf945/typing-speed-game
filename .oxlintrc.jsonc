@@ -3,26 +3,26 @@
   "plugins": ["typescript", "react", "oxc"],
   "categories": {
     "correctness": "error",
-    "suspicious": "warn"
+    "suspicious": "warn",
   },
   "env": {
     "browser": true,
-    "es2020": true
+    "es2020": true,
   },
   "settings": {
     "react": {
-      "version": "19.0"
-    }
+      "version": "19.0",
+    },
   },
   "options": {
     "typeAware": true,
-    "typeCheck": true
+    "typeCheck": true,
   },
   "ignorePatterns": ["dist/**", "coverage/**", "build/**", ".next/**"],
   "rules": {
     "react/rules-of-hooks": "error",
     "react/exhaustive-deps": "warn",
     "react/refs": "off",
-    "react/react-in-jsx-scope": "off"
-  }
+    "react/react-in-jsx-scope": "off",
+  },
 }
