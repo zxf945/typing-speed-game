@@ -1,5 +1,6 @@
 {
   "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  // 双引号
   "semi": false,
   "singleQuote": true,
   "tabWidth": 2,
@@ -19,6 +20,6 @@
     ".next/**",
     "build/**",
     ".contentlayer/**",
-    "assets/**"
-  ]
+    "assets/**",
+  ],
 }

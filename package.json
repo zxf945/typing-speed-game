@@ -9,10 +9,10 @@
     "preview": "vite preview",
     "bun_fmt": "bun fmt --check",
     "bun_check": "bun check",
-    "lint:fmt": "oxfmt --check .",
+    "lint:oxfmt": "oxfmt --check .",
     "lint:oxlint": "oxlint --type-aware --type-check",
     "lint": "concurrently -g -c red,green,yellow,blue,magenta bun:lint:*",
-    "fix": "oxlint --fix . && oxfmt --write .",
+    "fix": "oxlint --fix . && oxfmt",
     "preinstall": "bunx only-allow bun"
   },
   "dependencies": {
