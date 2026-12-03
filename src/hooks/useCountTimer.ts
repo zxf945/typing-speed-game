@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 
 const useCountTimer = (
   initialCount: number = 30,
@@ -11,19 +11,19 @@ const useCountTimer = (
   const [leftTime, setLeftTime] = useState(initialCount)
   // 组件中共享数据
   const timerRef = useRef<number>()
-  const startTimer = () => {
+  const startTimer = useCallback(() => {
     if (timerRef.current) return
     timerRef.current = setInterval(() => {
       setLeftTime((prevCount) => prevCount - 1)
     }, 1000)
-  }
+  }, [])
   useEffect(() => {
     startTimer()
     return () => {
       clearInterval(timerRef.current)
       timerRef.current = undefined
     }
-  }, [])
+  }, [startTimer])
   // 异步监听
   useEffect(() => {
     if (leftTime === 0) {

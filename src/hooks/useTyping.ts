@@ -44,8 +44,8 @@ const useTyping = (
     }
   }, [handleKeyDown])
 
-  const isEnableTyping = (enable: boolean) => {
-    if (enable) {
+  const isEnableTyping = (enabled: boolean) => {
+    if (enabled) {
       window.addEventListener('keydown', handleKeyDown)
     } else {
       window.removeEventListener('keydown', handleKeyDown)

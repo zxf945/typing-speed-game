@@ -1,0 +1,23 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "semi": false,
+  "singleQuote": true,
+  "tabWidth": 2,
+  "printWidth": 80,
+  "sortTailwindcss": true,
+  "sortPackageJson": false,
+  "ignorePatterns": [
+    "cache/**",
+    ".cache/**",
+    "package-lock.json",
+    "public/**",
+    "CHANGELOG.md",
+    ".yarn/**",
+    "dist/**",
+    "node_modules/**",
+    ".next/**",
+    "build/**",
+    ".contentlayer/**",
+    "assets/**"
+  ]
+}
