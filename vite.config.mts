@@ -1,7 +1,5 @@
 import react from '@vitejs/plugin-react' // Using the OXC version of the React plugin
 import { defineConfig } from 'vite'
-// 让 Vite 能够自动读取和使用 tsconfig.json 中定义的路径映射（path mapping）
-import tsconfigPaths from 'vite-tsconfig-paths'
 
 // https://vite.dev/config/
 import tailwindcss from '@tailwindcss/vite'
@@ -13,6 +11,41 @@ export default defineConfig({
     }),
     react(),
     tailwindcss(),
-    tsconfigPaths(),
   ],
+  build: {
+    rolldownOptions: {
+      output: {
+        codeSplitting: {
+          groups: [
+            {
+              name: 'react',
+              test: /node_modules[\\/](react|react-dom|scheduler)[\\/]/,
+              priority: 30,
+            },
+            {
+              name: 'faker',
+              test: /node_modules[\\/]@faker-js[\\/]faker[\\/]/,
+              priority: 30,
+            },
+            {
+              name: 'motion',
+              test: /node_modules[\\/](motion|motion-dom|motion-utils|framer-motion)[\\/]/,
+              priority: 30,
+            },
+            {
+              name: 'icons',
+              test: /node_modules[\\/]react-icons[\\/]/,
+              priority: 30,
+            },
+            {
+              name: 'vendor',
+              test: /node_modules/,
+              priority: 10,
+              maxSize: 400 * 1024,
+            },
+          ],
+        },
+      },
+    },
+  },
 })

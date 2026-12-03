@@ -16,25 +16,25 @@
     "preinstall": "bunx only-allow bun"
   },
   "dependencies": {
-    "motion": "^11.18.2",
-    "react": "^19.1.1",
-    "react-dom": "^19.1.1",
-    "react-hot-toast": "^2.6.0",
-    "react-icons": "^5.5.0",
-    "use-sound": "^4.0.4"
+    "motion": "^14.14.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-hot-toast": "^2.6.1",
+    "react-icons": "^5.7.0",
+    "use-sound": "^5.0.0"
   },
   "devDependencies": {
     "@faker-js/faker": "^9.9.0",
-    "@tailwindcss/vite": "^4.1.12",
-    "@types/react": "^18.3.23",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^18.3.32",
     "@types/react-dom": "^18.3.7",
-    "@vitejs/plugin-react": "^4.7.0",
+    "@vitejs/plugin-react": "^6.3.1",
     "code-inspector-plugin": "^2.0.9",
     "concurrently": "^10.1.0",
     "oxfmt": "^0.81.0",
     "oxlint": "^1.96.0",
     "oxlint-tsgolint": "^7.0.2009",
-    "tailwindcss": "^4.1.12",
+    "tailwindcss": "^4.3.5",
     "vite": "^8.4.1",
     "vite-tsconfig-paths": "^6.1.1"
   }
