@@ -1,6 +1,6 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["eslint", "typescript", "react", "unicorn", "oxc"],
+  "plugins": ["typescript", "react", "oxc"],
   "categories": {
     "correctness": "error",
     "suspicious": "warn"
