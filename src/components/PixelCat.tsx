@@ -15,7 +15,7 @@ const PixelCat: React.FC<{ className?: string; size?: number }> = ({
   ] as const
 
   const colors: Record<string, string> = {
-    '1': '#f59e0b',
+    '1': '#a855f7',
     '2': '#111827',
   }
 
