@@ -18,7 +18,14 @@
     "typeAware": true,
     "typeCheck": true,
   },
-  "ignorePatterns": ["dist/**", "coverage/**", "build/**", ".next/**"],
+  "ignorePatterns": [
+    "vercel/**",
+    ".vercel/**",
+    "dist/**",
+    "coverage/**",
+    "build/**",
+    ".next/**",
+  ],
   "rules": {
     "react/rules-of-hooks": "error",
     "react/exhaustive-deps": "warn",

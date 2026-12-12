@@ -8,6 +8,7 @@
   "sortTailwindcss": true,
   "sortPackageJson": false,
   "ignorePatterns": [
+    "vercel/**",
     ".vercel/**",
     "cache/**",
     ".cache/**",
