@@ -1,8 +1,22 @@
 @import 'tailwindcss';
 @custom-variant dark (&:where(.dark, .dark *));
 
+@font-face {
+  font-family: 'DepartureMono Nerd Font';
+  src:
+    local('DepartureMono Nerd Font'),
+    local('DepartureMono Nerd Font Mono'),
+    local('DepartureMono NF'),
+    local('DepartureMonoNerdFont-Regular'),
+    url('/fonts/DepartureMonoNerdFont-Regular.otf') format('opentype');
+  font-display: swap;
+}
+
 @layer base {
   body {
-    @apply grid min-h-screen place-items-center bg-pink-100 font-mono dark:bg-slate-800;
+    @apply grid min-h-screen place-items-center bg-pink-100 dark:bg-slate-800;
+    font-family:
+      'DepartureMono Nerd Font', 'DepartureMono NF', ui-monospace,
+      SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   }
 }
