@@ -5,6 +5,10 @@ import { defineConfig } from 'vite'
 import tailwindcss from '@tailwindcss/vite'
 import { codeInspectorPlugin } from 'code-inspector-plugin'
 export default defineConfig({
+  devtools: {
+    // Remove this `apply` property to enable devtools for build as well
+    apply: 'serve',
+  },
   plugins: [
     codeInspectorPlugin({
       bundler: 'vite',

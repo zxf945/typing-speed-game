@@ -28,6 +28,10 @@
     "@tailwindcss/vite": "^4.3.5",
     "@types/react": "^18.3.32",
     "@types/react-dom": "^18.3.7",
+    "@vitejs/devtools": "^0.8.3",
+    "@vitejs/devtools-oxc": "^0.9.1",
+    "@vitejs/devtools-rolldown": "^0.8.3",
+    "@vitejs/devtools-vite": "^0.8.3",
     "@vitejs/plugin-react": "^6.3.1",
     "code-inspector-plugin": "^2.0.9",
     "concurrently": "^10.1.0",
@@ -35,7 +39,7 @@
     "oxlint": "latest",
     "oxlint-tsgolint": "^7.0.2009",
     "tailwindcss": "^4.3.5",
-    "vite": "latest",
+    "vite": "^8.4.2",
     "vite-tsconfig-paths": "^6.1.1"
   }
 }
