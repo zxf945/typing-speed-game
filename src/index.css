@@ -34,7 +34,7 @@
   }
 }
 
-.pixel-cat-eye {
+.pixel-rabbit-eye {
   animation: pixel-blink 1.4s steps(1, end) infinite;
   transform-origin: center;
 }
