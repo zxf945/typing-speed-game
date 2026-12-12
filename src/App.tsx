@@ -4,6 +4,7 @@ import useWords from './hooks/userWords'
 import { countErrors } from './utils/helpers'
 import Result from './components/Result'
 import CountDonwTimer from './components/CountDonwTimer'
+import PixelCat from './components/PixelCat'
 import UserInputMask from './components/UserInputMask'
 
 import Words from './components/Words'
@@ -48,6 +49,12 @@ const App = () => {
         }}
       />
       <ModeSwitchButton className="absolute top-4 right-4" />
+      <div className="mb-4 flex items-center gap-4">
+        <PixelCat className="drop-shadow-sm dark:brightness-110" />
+        <span className="text-sm text-slate-500 dark:text-slate-400">
+          type fast...
+        </span>
+      </div>
       <CountDonwTimer timeLeft={leftTime} />
       <div className="relative text-4xl">
         <Words words={words} />
