@@ -1,11 +1,11 @@
-import './App.css'
 import RestartButton from './components/RestartButton'
 import useWords from './hooks/userWords'
 import { countErrors } from './utils/helpers'
 import Result from './components/Result'
-import CountDonwTimer from './components/CountDonwTimer'
 import PixelRabbit from './components/PixelRabbit'
 import UserInputMask from './components/UserInputMask'
+import PixelIcon from './components/PixelIcon'
+import ProgressBar from './components/ProgressBar'
 
 import Words from './components/Words'
 import ModeSwitchButton from './components/ModeSwitchButton'
@@ -22,12 +22,18 @@ const App = () => {
   const { leftTime, resetTimer, clearTimer } = useCountTimer(NUMBER_OF_TIMER)
   const { typed, isEnableTyping, clearTyped, totalTyped, keystrokeCount } =
     useTyping()
+
+  const errors = countErrors(typed, words)
+  const typedCount = Math.max(0, totalTyped)
+  const isDangerTime = leftTime <= 10
+
   useEffect(() => {
     if (typed.length === words.length) {
       clearTyped()
       updateWords()
     }
   }, [words.length, clearTyped, updateWords, typed.length])
+
   useEffect(() => {
     if (leftTime === 0) {
       isEnableTyping(false)
@@ -35,8 +41,9 @@ const App = () => {
       clearTimer()
     }
   }, [isEnableTyping, leftTime, clearTimer])
+
   return (
-    <div className="relative flex min-h-screen flex-col justify-center">
+    <div className="app">
       <Toaster
         position="top-center"
         reverseOrder={false}
@@ -44,44 +51,86 @@ const App = () => {
         toastOptions={{
           duration: 5000,
           style: {
-            background: '#363636',
-            color: '#fff',
+            background: 'var(--ink)',
+            color: 'var(--paper)',
+            fontFamily: 'var(--font-pixel)',
+            fontSize: 'var(--fs-small)',
+            letterSpacing: '2px',
+            textTransform: 'uppercase',
+            borderRadius: 0,
+            border: '2px solid var(--ink)',
+            boxShadow: '4px 4px 0 0 var(--shadow)',
           },
         }}
       />
-      <ModeSwitchButton className="absolute top-4 right-4" />
-      <div className="mb-4 flex items-center gap-4">
-        <PixelRabbit
-          className="drop-shadow-sm dark:brightness-110"
-          typingPulse={keystrokeCount}
-        />
-        <span className="text-sm text-slate-500 dark:text-slate-400">
-          type fast...
+
+      <main className="cabinet">
+        <header className="cabinet__bar">
+          <span className="cabinet__title">── Type Runner ──</span>
+          <ModeSwitchButton />
+        </header>
+
+        <div className="cabinet__body">
+          <div className="hud">
+            <div className="hud__cell">
+              <PixelIcon name="clock" />
+              <span className="hud__label">time</span>
+              <span className={`hud__value ${isDangerTime ? 'is-danger' : ''}`}>
+                {leftTime}
+                <span className="hud__suffix">s</span>
+              </span>
+            </div>
+
+            <div className="hud__cell hud__cell--grow">
+              <ProgressBar ratio={leftTime / NUMBER_OF_TIMER} />
+              <span className="hud__label">round progress</span>
+            </div>
+          </div>
+
+          <section className="typeboard" aria-label="typing area">
+            <div className="typeboard__top">
+              <div className="typeboard__mascot" aria-hidden="true">
+                <PixelRabbit
+                  className="sprite"
+                  typingPulse={keystrokeCount}
+                  size={4}
+                />
+                <span className="typeboard__bubble">type fast...</span>
+              </div>
+              <span className="typeboard__meta">10 words / round</span>
+            </div>
+
+            <div className="typeboard__screen">
+              <div className="typeboard__stack">
+                <Words words={words} />
+                <UserInputMask
+                  className="typeboard__text typeboard__mask"
+                  value={typed}
+                  expected={words}
+                />
+              </div>
+            </div>
+
+            <p className="typeboard__foot">letters · space · backspace</p>
+          </section>
+
+          <div className="actions">
+            <RestartButton
+              onRestart={() => {
+                resetTimer()
+                clearTyped()
+                updateWords()
+                isEnableTyping(true)
+              }}
+            />
+            <Result errors={errors} typed={typedCount} />
+          </div>
+        </div>
+
+        <span className="sr-only" role="status">
+          {leftTime === 0 ? 'round over — restart to play again' : ''}
         </span>
-      </div>
-      <CountDonwTimer timeLeft={leftTime} />
-      <div className="relative text-4xl">
-        <Words words={words} />
-        <UserInputMask
-          className="absolute inset-0"
-          value={typed}
-          expected={words}
-        />
-      </div>
-      <RestartButton
-        className="align-center mx-auto mt-10"
-        onRestart={() => {
-          resetTimer()
-          clearTyped()
-          updateWords()
-          isEnableTyping(true)
-        }}
-      />
-      <Result
-        className="mt-10"
-        errors={countErrors(typed, words)}
-        typed={totalTyped}
-      />
+      </main>
     </div>
   )
 }

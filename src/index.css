@@ -1,5 +1,6 @@
 @import 'tailwindcss';
-@custom-variant dark (&:where(.dark, .dark *));
+@import './styles/tokens.css';
+@import './styles/components.css';
 
 @font-face {
   font-family: 'DepartureMono Nerd Font';
@@ -12,30 +13,12 @@
   font-display: swap;
 }
 
-@layer base {
-  body {
-    @apply grid min-h-screen place-items-center bg-pink-100 dark:bg-slate-800;
-    font-family:
-      'DepartureMono Nerd Font', 'DepartureMono NF', ui-monospace,
-      SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  }
-}
-
-@keyframes pixel-blink {
-  0%,
-  45%,
-  50%,
-  100% {
-    opacity: 1;
-  }
-  47%,
-  49% {
-    opacity: 0.15;
-  }
-}
-
+/* --------------------------------------------------------------------------
+   Rabbit sprite cycles — discrete frames only (step-end), no tweens.
+   Blink: 1 frame every 3.2s. Ear wiggle: 4 frames at 10fps.
+   -------------------------------------------------------------------------- */
 .pixel-rabbit-eye {
-  animation: pixel-blink 1.4s steps(1, end) infinite;
+  animation: pixel-blink 3.2s steps(1, end) infinite;
   transform-origin: center;
 }
 
@@ -45,22 +28,36 @@
 }
 
 .pixel-rabbit-ear--left.is-wiggling {
-  animation: rabbit-ear-wiggle-left 0.45s ease-in-out;
+  animation: rabbit-ear-wiggle-left 0.4s step-end;
 }
 
 .pixel-rabbit-ear--right.is-wiggling {
-  animation: rabbit-ear-wiggle-right 0.45s ease-in-out;
+  animation: rabbit-ear-wiggle-right 0.4s step-end;
+}
+
+@keyframes pixel-blink {
+  0%,
+  90% {
+    opacity: 1;
+  }
+  91%,
+  100% {
+    opacity: 0;
+  }
 }
 
 @keyframes rabbit-ear-wiggle-left {
   0% {
     transform: rotate(0deg);
   }
-  30% {
-    transform: rotate(-12deg);
+  25% {
+    transform: rotate(-10deg);
   }
-  65% {
-    transform: rotate(7deg);
+  50% {
+    transform: rotate(6deg);
+  }
+  75% {
+    transform: rotate(-3deg);
   }
   100% {
     transform: rotate(0deg);
@@ -71,11 +68,14 @@
   0% {
     transform: rotate(0deg);
   }
-  30% {
-    transform: rotate(12deg);
+  25% {
+    transform: rotate(10deg);
   }
-  65% {
-    transform: rotate(-7deg);
+  50% {
+    transform: rotate(-6deg);
+  }
+  75% {
+    transform: rotate(3deg);
   }
   100% {
     transform: rotate(0deg);
@@ -88,23 +88,23 @@
 }
 
 .pixel-rabbit-eyes.is-darting {
-  animation: rabbit-eye-dart 0.4s ease-in-out;
+  animation: rabbit-eye-dart 0.4s step-end;
 }
 
 @keyframes rabbit-eye-dart {
   0% {
-    transform: translateX(0) scaleY(1);
+    transform: translateX(0);
   }
   25% {
-    transform: translateX(-1px) scaleY(0.5);
+    transform: translateX(-2px);
   }
   50% {
-    transform: translateX(1px) scaleY(1);
+    transform: translateX(2px);
   }
   75% {
-    transform: translateX(0) scaleY(0.5);
+    transform: translateX(-2px);
   }
   100% {
-    transform: translateX(0) scaleY(1);
+    transform: translateX(0);
   }
 }

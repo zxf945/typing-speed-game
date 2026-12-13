@@ -11,7 +11,7 @@ const UserInputMask: React.FC<{
   expected: string
 }> = ({ className, value, expected }) => {
   return (
-    <div className={`${className} text-break`}>
+    <div className={className}>
       {value.split('').map((input, index) => (
         <Character actual={input} expected={expected[index]} key={index} />
       ))}
@@ -41,12 +41,9 @@ const Character = ({
   return (
     <span
       className={cn({
-        'text-red-500': !isCorrect && !isWhiteSpace,
-        'text-green-500': isCorrect && !isWhiteSpace,
-        'bg-red-500/50': !isCorrect && isWhiteSpace,
-        'dark:text-red-500': !isCorrect && !isWhiteSpace,
-        'dark:text-primary-500': isCorrect && !isWhiteSpace,
-        'dark:bg-red-500/50': !isCorrect && isWhiteSpace,
+        'char--err': !isCorrect && !isWhiteSpace,
+        'char--ok': isCorrect && !isWhiteSpace,
+        'char--space-err': !isCorrect && isWhiteSpace,
       })}
     >
       {expected}

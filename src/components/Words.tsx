@@ -1,4 +1,4 @@
 const Words: React.FC<{ words: string }> = ({ words }) => {
-  return <div className="break-all text-slate-500">{words}</div>
+  return <div className="typeboard__text typeboard__ghost">{words}</div>
 }
 export default Words

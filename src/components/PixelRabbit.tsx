@@ -4,7 +4,7 @@ const PixelRabbit: React.FC<{
   className?: string
   size?: number
   typingPulse?: number
-}> = ({ className = '', size = 6, typingPulse = 0 }) => {
+}> = ({ className = '', size = 4, typingPulse = 0 }) => {
   // 8-bit sitting rabbit sprite (pink), inspired by game-asset pixel style.
   // 0 empty, 1 body, 2 eye, 3 inner ear / nose
   const map = [
@@ -30,10 +30,12 @@ const PixelRabbit: React.FC<{
   const rows = map.map((r) => r.padEnd(width, '0'))
 
   const colors: Record<string, string> = {
-    '1': '#ec4899', // body
-    '2': '#111827', // eyes
-    '3': '#fbcfe8', // inner ear / nose
+    '1': 'var(--pink-2)', // body base
+    '2': 'var(--rabbit-eye)', // eyes
+    '3': 'var(--pink-1)', // inner ear / nose
   }
+  // 3-band shading: base above the hips, shade band on the legs (y >= 12).
+  const bodyFill = (y: number) => (y >= 12 ? 'var(--pink-3)' : 'var(--pink-2)')
 
   const cells: Cell[] = rows.flatMap((row, y) =>
     row
@@ -61,7 +63,7 @@ const PixelRabbit: React.FC<{
         y={y * size}
         width={size}
         height={size}
-        fill={colors[cell]}
+        fill={cell === '1' ? bodyFill(y) : colors[cell]}
         className={isEye ? 'pixel-rabbit-eye' : undefined}
       />
     )

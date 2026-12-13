@@ -1,25 +1,88 @@
-# React + TypeScript + Vite
+# Type Runner
 
-This template provides a minimal setup to get React working in Vite with HMR, using [Oxlint](https://oxc.rs/docs/guide/usage/linter) and [Oxfmt](https://oxc.rs/docs/guide/usage/formatter) for linting and formatting.
+一个像素风打字速度游戏：10 个单词为一轮，120 秒倒计时，实时统计正确率、错误数、击键数与得分。
 
-Currently, two official plugins are available:
+## 运行
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+```bash
+bun install
+bun run dev      # 本地开发
+bun run build    # lint + 生产构建
+bun run preview  # 预览构建产物
+```
 
-## Linting and formatting
+## 视觉规范（pixel-art SOP）
 
-- `bun run lint` runs Oxfmt in check mode and Oxlint with type-aware rules and type checking.
-- `bun run lint:fmt` checks formatting only.
-- `bun run lint:oxlint` runs Oxlint only.
-- `bun run fix` applies Oxlint fixes and formats files with Oxfmt.
+| 项目     | 取值                                                          |
+| -------- | ------------------------------------------------------------- |
+| 原型家族 | **B · agrarian tile**（暖纸色、手工感），朝现代应用外壳方向推 |
+| 阴影层级 | 3 档（base / shade / inner tint）                             |
+| 描边强度 | 70（`--ink #1a1a2e` 深靛蓝）                                  |
+| 动画预算 | 4（兔子眨眼、耳朵抖动、眼睛扫视、光标闪烁，全部离散帧）       |
+| 光源     | 固定 45° 左上                                                 |
+| 布局网格 | `--unit: 4px`，细节像素 `--pixel: 1px`                        |
+| 源图块   | 图标 8×8，兔子 16×16                                          |
+| 精灵缩放 | 统一 ×4（图标 32px、兔子 64px），整数缩放                     |
+| 字体     | Departure Mono（本地 `public/fonts/`），全站单一字族          |
 
-Configuration lives in `.oxlintrc.json` and `.oxfmtrc.json`.
+### 色板
 
-### [vite](https://cn.vite.dev/)
+- **中性四阶**：`#f4f1e8` `#e8e2d0` `#1a1a2e` `#3a3a55`
+- **粉（兔子）**：`#ffd9e8` `#f791bd` `#e2588f` `#a52a60`
+- **天蓝**：`#a8d5e8` `#6cb4d8` `#3589b8` `#1f5f8a`
+- **草绿（正确）**：`#a8e07a` `#5fa73e` `#2f6b22`
+- **珊瑚（错误）**：`#ff8a70` `#e85a4f` `#c93f3f` `#8a2424`
+- **金色（强调 / 标题）**：`#f7c948` `#c89a2a` `#7d5f15`
 
-### [tailwindcss](https://tailwindcss.com/docs/editor-setup)
+日间色板 22 色；夜间主题通过重绑语义变量复用同一批色阶，仅新增
+`#17152b` `#241f3f` `#3a3358` `#0b0a18` `#8a86a8` `#b9b4cc`，合计 **28 色**（≤ 32）。
 
-### [motion](https://motion.dev/docs/react-quick-start)
+### 关键组件
 
-### [react-icons](https://react-icons.github.io/react-icons/)
+- **WindowChrome**：标题栏 `── Type Runner ──`，金色标题 + 44×44 主题切换按钮。
+- **DialogBox**：兔子头像 + 台词框。
+- **HudBar**：时间、6 档进度条、错误数、击键数。
+- **ProgressBar**：8px 高，按 1/6 离散步进切换颜色（绿 → 金 → 珊瑚）。
+- **Button**：凸起/按下两种斜面，`4px` 实心投影、零模糊，无 transition。
+- **SpriteFrame**：`shape-rendering="crispEdges"` 的内联 SVG 像素精灵。
+
+### 布局
+
+- 游戏窗口：宽度 `min(100%, 1360px)`，高度撑满视口（上限 980px）。1280px 视口下
+  窗口宽 1264px（占视口 98.8%），打字区 1236×680。
+- 打字区约占窗口高度的 **3/4**：实测 1280px 视口 76.9%、1440px 76.9%、
+  1024px 72.9%、390px 73.1%；1920px 视口为 79.2%。
+- 打字字号按整数档位缩放：≥1025px `48px`（每行约 39–42 字符），≤1024px `40px`，
+  ≤720px `32px`，≤420px `24px`，行高固定 `1.25`。
+- HUD 与结算压缩为单行；视口 ≤480px 时 HUD 不换行，把高度留给打字区。
+- 输入遮罩与词句逐字符同字距对齐，光标块落在文字基线上（`vertical-align: baseline`，
+  高 `0.75em`）。
+
+### 与默认规范的偏差
+
+1. **双主题**：保留原项目的明暗切换，夜间主题只重绑语义色变量，不新增色阶
+   （合计 28 色，仍在 32 色上限内）。
+2. **内联 SVG 精灵**：没有 PNG 精灵表；遵循 Appendix B.4，仅在整数坐标 /
+   整数缩放下使用 `crispEdges`。
+3. **字体**：未引入 Press Start 2P / VT323，改用项目已有的 Departure Mono，
+   以保持“全站单字族”和打字可读性。
+
+### 无障碍 / 响应式
+
+- 所有正文与标签对比度 ≥ 4.5:1，大号文字 ≥ 3:1（日间 / 夜间均实测）。
+- 按钮具备可访问名称、44px 以上点击区域、`focus-visible` 焦点框。
+- 移动端按整数缩小字号（48 → 40 → 32 → 24px），不产生小数缩放。
+- `prefers-reduced-motion` 下停止精灵循环与光标闪烁。
+
+## 目录
+
+```
+src/
+├── App.tsx              # 游戏外壳与状态
+├── components/          # 兔子、图标、进度条、结果等像素组件
+├── hooks/               # 输入、计时、词库、主题
+├── styles/
+│   ├── tokens.css       # 网格 / 色板 / 字体 / 斜面 token
+│   └── components.css   # 八个像素原语与布局
+└── index.css            # 字体、精灵帧动画
+```

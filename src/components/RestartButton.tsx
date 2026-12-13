@@ -1,4 +1,4 @@
-import { MdRefresh } from 'react-icons/md'
+import PixelIcon from './PixelIcon'
 
 const RestartButton: React.FC<{
   onRestart: () => void
@@ -11,10 +11,13 @@ const RestartButton: React.FC<{
 
   return (
     <button
-      className={`text-primary-500 block rounded px-8 py-2 hover:bg-slate-700/50 ${className}`}
+      type="button"
+      className={`btn ${className ?? ''}`}
       onClick={handleClick}
+      aria-label="Restart round"
     >
-      <MdRefresh className="h-6 w-6" />
+      <PixelIcon name="back" />
+      <span>Restart</span>
     </button>
   )
 }

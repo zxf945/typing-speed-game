@@ -17,11 +17,8 @@ const useDarkMode = (): [
   }, [])
 
   useEffect(() => {
-    if (isDark) {
-      document.documentElement.classList.add('dark')
-    } else {
-      document.documentElement.classList.remove('dark')
-    }
+    // 像素主题：night 类绑定另一套语义色板，色阶本身不变
+    document.documentElement.classList.toggle('night', isDark)
   }, [isDark])
   return [isDark, setIsDark]
 }

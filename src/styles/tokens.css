@@ -1,0 +1,134 @@
+/* ==========================================================================
+   Type Runner — design tokens
+   Family B · agrarian tile (pushed toward a modern app shell)
+   Layout unit 4px / detail pixel 1px / sprite scale x4
+   Day palette 22 colors, night palette adds 5 → 27 unique opaque colors total.
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* 1 · compatible grids */
+  --unit: 4px;
+  --pixel: 1px;
+  --tile: 16px;
+  --sprite-scale: 4;
+  --sprite-size: calc(var(--tile) * var(--sprite-scale)); /* 64px */
+  --icon-tile: 8px;
+  --icon-size: calc(var(--icon-tile) * var(--sprite-scale)); /* 32px */
+
+  --gutter: calc(var(--unit) * 2); /* 8px */
+  --rhythm: calc(var(--unit) * 4); /* 16px */
+
+  /* 2 · day palette — neutral ramp + one ramp per material */
+  --paper: #f4f1e8;
+  --paper-soft: #e8e2d0;
+  --ink: #1a1a2e;
+  --ink-soft: #3a3a55;
+
+  --pink-1: #ffd9e8;
+  --pink-2: #f791bd;
+  --pink-3: #e2588f;
+  --pink-4: #a52a60;
+
+  --sky-1: #a8d5e8;
+  --sky-2: #6cb4d8;
+  --sky-3: #3589b8;
+  --sky-4: #1f5f8a;
+
+  --grass-1: #a8e07a;
+  --grass-2: #5fa73e;
+  --grass-3: #2f6b22;
+
+  --coral-1: #ff8a70;
+  --coral-2: #e85a4f;
+  --coral-3: #c93f3f;
+  --coral-4: #8a2424;
+
+  --gold-1: #f7c948;
+  --gold-2: #c89a2a;
+  --gold-3: #7d5f15;
+
+  /* 3 · semantic aliases (no new colors) */
+  --surface: var(--paper-soft);
+  --surface-hi: var(--paper);
+  --surface-lo: var(--ink-soft);
+  --shadow: var(--ink-soft);
+  --accent: var(--coral-3);
+  --ok: var(--grass-3);
+  --err: var(--coral-4);
+  --err-ink: var(--paper);
+  --highlight: var(--gold-1);
+  --gold-text: var(--gold-3);
+  --muted: var(--ink-soft);
+  --rabbit-eye: #1a1a2e; /* reuses day ink */
+
+  /* 4 · typography — one pixel-mono family, integer sizes */
+  --font-pixel:
+    'DepartureMono Nerd Font', 'Departure Mono', ui-monospace, SFMono-Regular,
+    Menlo, Consolas, monospace;
+  --fs-h2: calc(var(--unit) * 5); /* 20 */
+  --fs-body: calc(var(--unit) * 4); /* 16 */
+  --fs-small: calc(var(--unit) * 3); /* 12 */
+  --fs-type: calc(var(--unit) * 12); /* 48 — typing surface */
+  --lh-tight: 1;
+  --lh-body: 1.6;
+  --lh-type: 1.25;
+
+  /* 5 · detail geometry — zero blur everywhere */
+  --bw-thin: var(--pixel);
+  --bw-thick: calc(var(--pixel) * 2);
+  --bevel-offset: calc(var(--pixel) * 2);
+  --shadow-raised: var(--unit);
+  --shadow-pressed: calc(var(--unit) / 2);
+  --press-offset: calc(var(--shadow-raised) - var(--shadow-pressed)); /* 2px */
+
+  --bevel-raised:
+    inset var(--bevel-offset) var(--bevel-offset) 0 0 var(--surface-hi),
+    inset calc(-1 * var(--bevel-offset)) calc(-1 * var(--bevel-offset)) 0 0
+      var(--surface-lo);
+  --bevel-pressed:
+    inset var(--bevel-offset) var(--bevel-offset) 0 0 var(--surface-lo),
+    inset calc(-1 * var(--bevel-offset)) calc(-1 * var(--bevel-offset)) 0 0
+      var(--surface-hi);
+}
+
+/* Night theme: semantic aliases are re-bound, ramps stay untouched.
+   Adds 5 unique colors (#17152b #241f3f #3a3358 #0b0a18 #8a86a8). */
+:root.night {
+  color-scheme: dark;
+
+  --paper: #17152b;
+  --paper-soft: #241f3f;
+  --ink: #f4f1e8;
+  --ink-soft: #8a86a8;
+
+  --surface: var(--paper-soft);
+  --surface-hi: #3a3358;
+  --surface-lo: #0b0a18;
+  --shadow: #0b0a18;
+  --accent: var(--gold-1);
+  --ok: var(--grass-1);
+  --err: var(--coral-1);
+  --err-ink: var(--paper);
+  --gold-text: var(--gold-1);
+  --muted: #b9b4cc;
+}
+
+@media (max-width: 1024px) {
+  :root {
+    --fs-type: calc(var(--unit) * 10); /* 40 */
+  }
+}
+
+@media (max-width: 720px) {
+  :root {
+    --fs-type: calc(var(--unit) * 8); /* 32 */
+  }
+}
+
+@media (max-width: 420px) {
+  :root {
+    --fs-type: calc(var(--unit) * 6); /* 24 */
+  }
+}

@@ -1,51 +1,33 @@
-import { motion } from 'motion/react'
 import { accuracyPercent } from '../utils/helpers'
+
 const Result: React.FC<{
   className?: string
   errors: number
   typed: number
 }> = ({ className, errors, typed }) => {
-  const initial = {
-    opacity: 0,
-  }
-  const animate = {
-    opacity: 1,
-  }
-  const transition = {
-    duration: 0.3,
-  }
   return (
-    <motion.ul
-      className={`${className} text-primary-500 flex flex-col items-center gap-6`}
-    >
-      <motion.li initial={initial} animate={animate} transition={transition}>
-        Results
-      </motion.li>
-      <motion.li
-        className="text-green-500"
-        initial={initial}
-        animate={animate}
-        transition={{ ...transition, delay: 0.2 }}
-      >
-        Accuracy:{accuracyPercent(typed - errors, typed)}
-      </motion.li>
-      <motion.li
-        className="text-red-500"
-        initial={initial}
-        animate={animate}
-        transition={{ ...transition, delay: 0.6 }}
-      >
-        Errors:{errors}
-      </motion.li>
-      <motion.li
-        className="text-yellow-500"
-        initial={initial}
-        animate={animate}
-        transition={{ ...transition, delay: 1 }}
-      >
-        Typed:{typed}
-      </motion.li>
-    </motion.ul>
+    <ul className={`result ${className ?? ''}`} aria-label="round results">
+      <li className="result__item">
+        <span className="result__label">Acc</span>
+        <span className="result__value is-ok">
+          {accuracyPercent(typed - errors, typed)}
+        </span>
+      </li>
+      <li className="result__item">
+        <span className="result__label">Err</span>
+        <span className="result__value is-err">{errors}</span>
+      </li>
+      <li className="result__item">
+        <span className="result__label">Typed</span>
+        <span className="result__value">{typed}</span>
+      </li>
+      <li className="result__item">
+        <span className="result__label">Score</span>
+        <span className="result__value is-gold">
+          {Math.max(0, typed - errors * 2)}
+        </span>
+      </li>
+    </ul>
   )
 }
 
