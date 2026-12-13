@@ -20,7 +20,8 @@ const NUMBER_OF_TIMER = 120
 const App = () => {
   const { words, updateWords } = useWords(NUMBER_OF_WORDS)
   const { leftTime, resetTimer, clearTimer } = useCountTimer(NUMBER_OF_TIMER)
-  const { typed, isEnableTyping, clearTyped, totalTyped } = useTyping()
+  const { typed, isEnableTyping, clearTyped, totalTyped, keystrokeCount } =
+    useTyping()
   useEffect(() => {
     if (typed.length === words.length) {
       clearTyped()
@@ -50,7 +51,10 @@ const App = () => {
       />
       <ModeSwitchButton className="absolute top-4 right-4" />
       <div className="mb-4 flex items-center gap-4">
-        <PixelRabbit className="drop-shadow-sm dark:brightness-110" />
+        <PixelRabbit
+          className="drop-shadow-sm dark:brightness-110"
+          typingPulse={keystrokeCount}
+        />
         <span className="text-sm text-slate-500 dark:text-slate-400">
           type fast...
         </span>

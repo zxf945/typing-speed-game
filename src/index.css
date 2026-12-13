@@ -38,3 +38,73 @@
   animation: pixel-blink 1.4s steps(1, end) infinite;
   transform-origin: center;
 }
+
+.pixel-rabbit-ear {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+.pixel-rabbit-ear--left.is-wiggling {
+  animation: rabbit-ear-wiggle-left 0.45s ease-in-out;
+}
+
+.pixel-rabbit-ear--right.is-wiggling {
+  animation: rabbit-ear-wiggle-right 0.45s ease-in-out;
+}
+
+@keyframes rabbit-ear-wiggle-left {
+  0% {
+    transform: rotate(0deg);
+  }
+  30% {
+    transform: rotate(-12deg);
+  }
+  65% {
+    transform: rotate(7deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes rabbit-ear-wiggle-right {
+  0% {
+    transform: rotate(0deg);
+  }
+  30% {
+    transform: rotate(12deg);
+  }
+  65% {
+    transform: rotate(-7deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+.pixel-rabbit-eyes {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
+
+.pixel-rabbit-eyes.is-darting {
+  animation: rabbit-eye-dart 0.4s ease-in-out;
+}
+
+@keyframes rabbit-eye-dart {
+  0% {
+    transform: translateX(0) scaleY(1);
+  }
+  25% {
+    transform: translateX(-1px) scaleY(0.5);
+  }
+  50% {
+    transform: translateX(1px) scaleY(1);
+  }
+  75% {
+    transform: translateX(0) scaleY(0.5);
+  }
+  100% {
+    transform: translateX(0) scaleY(1);
+  }
+}

@@ -1,8 +1,11 @@
-const PixelRabbit: React.FC<{ className?: string; size?: number }> = ({
-  className = '',
-  size = 6,
-}) => {
-  // 8-bit sitting rabbit sprite (purple), inspired by game-asset pixel style.
+type Cell = { x: number; y: number; cell: string }
+
+const PixelRabbit: React.FC<{
+  className?: string
+  size?: number
+  typingPulse?: number
+}> = ({ className = '', size = 6, typingPulse = 0 }) => {
+  // 8-bit sitting rabbit sprite (pink), inspired by game-asset pixel style.
   // 0 empty, 1 body, 2 eye, 3 inner ear / nose
   const map = [
     '00110000001100',
@@ -27,10 +30,57 @@ const PixelRabbit: React.FC<{ className?: string; size?: number }> = ({
   const rows = map.map((r) => r.padEnd(width, '0'))
 
   const colors: Record<string, string> = {
-    '1': '#a855f7', // body
+    '1': '#ec4899', // body
     '2': '#111827', // eyes
-    '3': '#f0abfc', // inner ear / nose
+    '3': '#fbcfe8', // inner ear / nose
   }
+
+  const cells: Cell[] = rows.flatMap((row, y) =>
+    row
+      .split('')
+      .map((cell, x) => ({ x, y, cell }))
+      .filter(({ cell }) => cell !== '0'),
+  )
+
+  const isLeftEar = ({ x, y }: Cell) => y <= 4 && x >= 2 && x <= 5
+  const isRightEar = ({ x, y }: Cell) => y <= 4 && x >= 8
+
+  const leftEar = cells.filter(isLeftEar)
+  const rightEar = cells.filter(isRightEar)
+  const eyes = cells.filter(({ cell }) => cell === '2')
+  const body = cells.filter(
+    (cell) => cell.cell !== '2' && !isLeftEar(cell) && !isRightEar(cell),
+  )
+
+  const renderCell = ({ x, y, cell }: Cell) => {
+    const isEye = cell === '2'
+    return (
+      <rect
+        key={`${x}-${y}`}
+        x={x * size}
+        y={y * size}
+        width={size}
+        height={size}
+        fill={colors[cell]}
+        className={isEye ? 'pixel-rabbit-eye' : undefined}
+      />
+    )
+  }
+
+  // Remount ears and eyes on every keystroke so their animations restart.
+  const animateTyping = typingPulse > 0
+  const earClass = (side: 'left' | 'right') =>
+    [
+      'pixel-rabbit-ear',
+      `pixel-rabbit-ear--${side}`,
+      animateTyping ? 'is-wiggling' : '',
+    ]
+      .filter(Boolean)
+      .join(' ')
+
+  const eyeClass = ['pixel-rabbit-eyes', animateTyping ? 'is-darting' : '']
+    .filter(Boolean)
+    .join(' ')
 
   return (
     <div className={className} aria-label="pixel rabbit" role="img">
@@ -41,23 +91,16 @@ const PixelRabbit: React.FC<{ className?: string; size?: number }> = ({
         shapeRendering="crispEdges"
         xmlns="http://www.w3.org/2000/svg"
       >
-        {rows.flatMap((row, y) =>
-          row.split('').map((cell, x) => {
-            if (cell === '0') return null
-            const isEye = cell === '2'
-            return (
-              <rect
-                key={`${x}-${y}`}
-                x={x * size}
-                y={y * size}
-                width={size}
-                height={size}
-                fill={colors[cell]}
-                className={isEye ? 'pixel-rabbit-eye' : undefined}
-              />
-            )
-          }),
-        )}
+        <g key={`ear-left-${typingPulse}`} className={earClass('left')}>
+          {leftEar.map(renderCell)}
+        </g>
+        <g key={`ear-right-${typingPulse}`} className={earClass('right')}>
+          {rightEar.map(renderCell)}
+        </g>
+        <g key={`eyes-${typingPulse}`} className={eyeClass}>
+          {eyes.map(renderCell)}
+        </g>
+        {body.map(renderCell)}
       </svg>
     </div>
   )

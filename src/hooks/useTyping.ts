@@ -16,14 +16,17 @@ const useTyping = (
   isEnableTyping: (enable: boolean) => void
   clearTyped: () => void
   totalTyped: number
+  keystrokeCount: number
 } => {
   const [typed, setTyped] = React.useState<string>('')
+  const [keystrokeCount, setKeystrokeCount] = React.useState<number>(0)
   const totalTypedRef = useRef<number>(0)
 
   const handleKeyDown = useCallback(
     ({ key, code }: KeyboardEvent) => {
       console.log(`key=${key}, code=${code}`)
       if (!enable || !keyIsAllow(code)) return
+      setKeystrokeCount((prev) => prev + 1)
       switch (key) {
         case 'Backspace':
           setTyped((prev) => prev.slice(0, -1))
@@ -59,6 +62,7 @@ const useTyping = (
     isEnableTyping,
     clearTyped,
     totalTyped: totalTypedRef.current,
+    keystrokeCount,
   }
 }
 
