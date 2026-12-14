@@ -49,7 +49,9 @@ const PixelChick: React.FC<{
         {cells.map(({ x, y, cell }) => {
           // Slight shade on lower body for depth.
           const fill =
-            cell === '1' && y >= 7 ? 'var(--gold-2)' : (colors[cell] ?? 'var(--gold-1)')
+            cell === '1' && y >= 7
+              ? 'var(--gold-2)'
+              : (colors[cell] ?? 'var(--gold-1)')
           return (
             <rect
               key={`${x}-${y}`}

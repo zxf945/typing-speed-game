@@ -52,7 +52,9 @@ const PixelMeerkat: React.FC<{
         {cells.map(({ x, y, cell }) => {
           // Slight shade on lower body for depth.
           const fill =
-            cell === '1' && y >= 10 ? 'var(--gold-3)' : (colors[cell] ?? 'var(--gold-2)')
+            cell === '1' && y >= 10
+              ? 'var(--gold-3)'
+              : (colors[cell] ?? 'var(--gold-2)')
           return (
             <rect
               key={`${x}-${y}`}

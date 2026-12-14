@@ -49,7 +49,9 @@ const PixelFox: React.FC<{
         {cells.map(({ x, y, cell }) => {
           // Slight shade on lower body/legs for depth.
           const fill =
-            cell === '1' && y >= 8 ? 'var(--coral-3)' : (colors[cell] ?? 'var(--coral-2)')
+            cell === '1' && y >= 8
+              ? 'var(--coral-3)'
+              : (colors[cell] ?? 'var(--coral-2)')
           return (
             <rect
               key={`${x}-${y}`}
