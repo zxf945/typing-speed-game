@@ -173,8 +173,27 @@ body {
 
 .typeboard__mascot {
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   gap: var(--gutter);
+}
+
+.typeboard__mascot-pair {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--gutter);
+}
+
+.sprite--chick {
+  /* keeps the chick grounded next to the rabbit */
+  transform: translateY(calc(var(--pixel) * 2));
+}
+
+.sprite--fox {
+  transform: translateY(calc(var(--pixel) * 1));
+}
+
+.sprite--meerkat {
+  transform: translateY(calc(var(--pixel) * 0));
 }
 
 .typeboard__bubble {

@@ -3,6 +3,9 @@ import useWords from './hooks/userWords'
 import { countErrors } from './utils/helpers'
 import Result from './components/Result'
 import PixelRabbit from './components/PixelRabbit'
+import PixelChick from './components/PixelChick'
+import PixelFox from './components/PixelFox'
+import PixelMeerkat from './components/PixelMeerkat'
 import UserInputMask from './components/UserInputMask'
 import PixelIcon from './components/PixelIcon'
 import ProgressBar from './components/ProgressBar'
@@ -90,11 +93,16 @@ const App = () => {
           <section className="typeboard" aria-label="typing area">
             <div className="typeboard__top">
               <div className="typeboard__mascot" aria-hidden="true">
-                <PixelRabbit
-                  className="sprite"
-                  typingPulse={keystrokeCount}
-                  size={4}
-                />
+                <div className="typeboard__mascot-pair">
+                  <PixelRabbit
+                    className="sprite"
+                    typingPulse={keystrokeCount}
+                    size={4}
+                  />
+                  <PixelChick className="sprite sprite--chick" size={4} />
+                  <PixelFox className="sprite sprite--fox" size={4} />
+                  <PixelMeerkat className="sprite sprite--meerkat" size={4} />
+                </div>
                 <span className="typeboard__bubble">type fast...</span>
               </div>
               <span className="typeboard__meta">10 words / round</span>
