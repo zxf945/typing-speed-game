@@ -8,6 +8,8 @@
   "sortTailwindcss": true,
   "sortPackageJson": false,
   "ignorePatterns": [
+    "wrangler.jsonc",
+    "vite.config.mts",
     "wrangler/**",
     "vercel/**",
     ".vercel/**",
