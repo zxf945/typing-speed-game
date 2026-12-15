@@ -5,7 +5,8 @@ import Result from './components/Result'
 import PixelRabbit from './components/PixelRabbit'
 import PixelChick from './components/PixelChick'
 import PixelFox from './components/PixelFox'
-import PixelMeerkat from './components/PixelMeerkat'
+import PixelTurtle from './components/PixelTurtle'
+import PixelCarrot from './components/PixelCarrot'
 import UserInputMask from './components/UserInputMask'
 import PixelIcon from './components/PixelIcon'
 import ProgressBar from './components/ProgressBar'
@@ -14,7 +15,7 @@ import Words from './components/Words'
 import ModeSwitchButton from './components/ModeSwitchButton'
 import useCountTimer from './hooks/useCountTimer'
 import useTyping from './hooks/useTyping'
-import { memo, useEffect } from 'react'
+import { memo, useCallback, useEffect } from 'react'
 import { Toaster, toast } from 'react-hot-toast'
 
 const NUMBER_OF_WORDS = 10
@@ -37,6 +38,13 @@ const App = () => {
     }
   }, [words.length, clearTyped, updateWords, typed.length])
 
+  const handleRestart = useCallback(() => {
+    resetTimer()
+    clearTyped()
+    updateWords()
+    isEnableTyping(true)
+  }, [resetTimer, clearTyped, updateWords, isEnableTyping])
+
   useEffect(() => {
     if (leftTime === 0) {
       isEnableTyping(false)
@@ -44,6 +52,19 @@ const App = () => {
       clearTimer()
     }
   }, [isEnableTyping, leftTime, clearTimer])
+
+  useEffect(() => {
+    if (leftTime !== 0) return
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return
+      event.preventDefault()
+      handleRestart()
+    }
+    window.addEventListener('keydown', handleKeyDown)
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown)
+    }
+  }, [leftTime, handleRestart])
 
   return (
     <div className="app">
@@ -101,7 +122,12 @@ const App = () => {
                   />
                   <PixelChick className="sprite sprite--chick" size={4} />
                   <PixelFox className="sprite sprite--fox" size={4} />
-                  <PixelMeerkat className="sprite sprite--meerkat" size={4} />
+                  <PixelTurtle
+                    className="sprite sprite--turtle"
+                    typingPulse={keystrokeCount}
+                    size={4}
+                  />
+                  <PixelCarrot className="sprite sprite--carrot" size={4} />
                 </div>
                 <span className="typeboard__bubble">type fast...</span>
               </div>
@@ -119,24 +145,23 @@ const App = () => {
               </div>
             </div>
 
-            <p className="typeboard__foot">letters · space · backspace</p>
+            <p className="typeboard__foot">
+              {leftTime === 0
+                ? 'press esc to restart'
+                : 'letters · space · backspace'}
+            </p>
           </section>
 
           <div className="actions">
-            <RestartButton
-              onRestart={() => {
-                resetTimer()
-                clearTyped()
-                updateWords()
-                isEnableTyping(true)
-              }}
-            />
+            <RestartButton onRestart={handleRestart} />
             <Result errors={errors} typed={typedCount} />
           </div>
         </div>
 
         <span className="sr-only" role="status">
-          {leftTime === 0 ? 'round over — restart to play again' : ''}
+          {leftTime === 0
+            ? 'round over — press esc or restart to play again'
+            : ''}
         </span>
       </main>
     </div>

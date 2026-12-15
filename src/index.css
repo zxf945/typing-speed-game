@@ -108,3 +108,74 @@
     transform: translateX(0);
   }
 }
+
+/* --------------------------------------------------------------------------
+   Turtle sprite cycles — discrete frames only, triggered by typing.
+   Head bob + alternating leg kicks at 4 frames.
+   -------------------------------------------------------------------------- */
+.pixel-turtle-eye {
+  animation: pixel-blink 4s steps(1, end) infinite;
+}
+
+.pixel-turtle-head {
+  transform-box: fill-box;
+  transform-origin: 0% 50%;
+}
+
+.pixel-turtle-head.is-bobbing {
+  animation: turtle-head-bob 0.28s step-end;
+}
+
+.pixel-turtle-legs {
+  transform-box: fill-box;
+}
+
+.pixel-turtle-legs--front.is-kicking {
+  animation: turtle-leg-kick-front 0.26s step-end;
+}
+
+.pixel-turtle-legs--rear.is-kicking {
+  animation: turtle-leg-kick-rear 0.26s step-end;
+}
+
+@keyframes turtle-head-bob {
+  0% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(-2px, 0);
+  }
+  50% {
+    transform: translate(0, -2px);
+  }
+  75% {
+    transform: translate(-2px, 0);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+@keyframes turtle-leg-kick-front {
+  0% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(2px, -2px);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+@keyframes turtle-leg-kick-rear {
+  0% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(-2px, -2px);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}

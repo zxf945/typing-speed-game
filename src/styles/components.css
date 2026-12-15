@@ -192,8 +192,12 @@ body {
   transform: translateY(calc(var(--pixel) * 1));
 }
 
-.sprite--meerkat {
-  transform: translateY(calc(var(--pixel) * 0));
+.sprite--turtle {
+  transform: translateY(calc(var(--pixel) * 1));
+}
+
+.sprite--carrot {
+  transform: translateY(calc(var(--pixel) * 2));
 }
 
 .typeboard__bubble {
@@ -424,7 +428,10 @@ body {
   .caret,
   .pixel-rabbit-eye,
   .pixel-rabbit-ear,
-  .pixel-rabbit-eyes {
+  .pixel-rabbit-eyes,
+  .pixel-turtle-eye,
+  .pixel-turtle-head,
+  .pixel-turtle-legs {
     animation: none !important;
   }
 }
