@@ -12,8 +12,7 @@
     "lint:oxfmt": "oxfmt --check .",
     "lint:oxlint": "oxlint --type-aware --type-check",
     "lint": "concurrently -g -c red,green,yellow,blue,magenta bun:lint:*",
-    "fix": "oxlint --fix . && oxfmt",
-    "preinstall": "bunx only-allow bun"
+    "fix": "oxlint --fix . && oxfmt"
   },
   "dependencies": {
     "motion": "^14.14.0",
