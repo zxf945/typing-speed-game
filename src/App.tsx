@@ -6,6 +6,7 @@ import PixelRabbit from './components/PixelRabbit'
 import PixelChick from './components/PixelChick'
 import PixelFox from './components/PixelFox'
 import PixelTurtle from './components/PixelTurtle'
+import PixelBee from './components/PixelBee'
 import PixelCarrot from './components/PixelCarrot'
 import UserInputMask from './components/UserInputMask'
 import PixelIcon from './components/PixelIcon'
@@ -124,6 +125,11 @@ const App = () => {
                   <PixelFox className="sprite sprite--fox" size={4} />
                   <PixelTurtle
                     className="sprite sprite--turtle"
+                    typingPulse={keystrokeCount}
+                    size={4}
+                  />
+                  <PixelBee
+                    className="sprite sprite--bee"
                     typingPulse={keystrokeCount}
                     size={4}
                   />

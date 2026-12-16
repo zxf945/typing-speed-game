@@ -196,6 +196,11 @@ body {
   transform: translateY(calc(var(--pixel) * 1));
 }
 
+.sprite--bee {
+  /* the bee hovers a little above the ground line */
+  transform: translateY(calc(var(--pixel) * -4));
+}
+
 .sprite--carrot {
   transform: translateY(calc(var(--pixel) * 2));
 }
@@ -431,7 +436,10 @@ body {
   .pixel-rabbit-eyes,
   .pixel-turtle-eye,
   .pixel-turtle-head,
-  .pixel-turtle-legs {
+  .pixel-turtle-legs,
+  .pixel-bee-eye,
+  .pixel-bee-body,
+  .pixel-bee-wing {
     animation: none !important;
   }
 }

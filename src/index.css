@@ -179,3 +179,58 @@
     transform: translate(0, 0);
   }
 }
+
+/* --------------------------------------------------------------------------
+   Bee sprite cycles — discrete frames only, triggered by typing.
+   Wings flap while the body hovers up and down.
+   -------------------------------------------------------------------------- */
+.pixel-bee-eye {
+  animation: pixel-blink 3.6s steps(1, end) infinite;
+}
+
+.pixel-bee-body {
+  transform-box: fill-box;
+}
+
+.pixel-bee-body.is-buzzing {
+  animation: bee-body-buzz 0.24s step-end;
+}
+
+.pixel-bee-wing {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+.pixel-bee-wing.is-flapping {
+  animation: bee-wing-flap 0.22s step-end;
+}
+
+@keyframes bee-body-buzz {
+  0% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(-2px, -2px);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+@keyframes bee-wing-flap {
+  0% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-18deg);
+  }
+  50% {
+    transform: rotate(6deg);
+  }
+  75% {
+    transform: rotate(-18deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
