@@ -5,14 +5,16 @@
   "type": "module",
   "scripts": {
     "dev": "bunx vite dev",
-    "build": "bun run lint && vite build",
+    "build": "bun run lint_by_bun && vite build",
     "preview": "vite preview",
     "bun_fmt": "bun fmt --check",
-    "bun_check": "bun check",
-    "lint:oxfmt": "oxfmt --check .",
-    "lint:oxlint": "oxlint --type-aware --type-check",
-    "lint": "concurrently -g -c red,green,yellow,blue,magenta bun:lint:*",
-    "fix": "oxlint --fix . && oxfmt"
+    "bun_lint": "bun lint",
+    "ox_oxfmt": "oxfmt --check .",
+    "ox_oxlint": "oxlint --type-aware --type-check",
+    "lint_by_bun": "concurrently -g -c red,green,yellow,blue,magenta bun:bun_*",
+    "fix_by_bun": "bun lint --fix . && bun fmt",
+    "lint_by_ox": "concurrently -g -c red,green,yellow,blue,magenta bun:ox_*",
+    "fix_by_ox": "oxlint --fix . && oxfmt"
   },
   "dependencies": {
     "motion": "^14.14.0",
