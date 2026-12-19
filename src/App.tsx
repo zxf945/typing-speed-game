@@ -56,8 +56,8 @@ const App = () => {
   }, [isEnableTyping, leftTime, clearTimer])
 
   useEffect(() => {
-    if (leftTime !== 0) return
     const handleKeyDown = (event: KeyboardEvent) => {
+      if (leftTime !== 0) return
       if (event.key !== 'Escape') return
       event.preventDefault()
       handleRestart()
