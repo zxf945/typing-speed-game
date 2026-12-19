@@ -11,6 +11,7 @@ import PixelCarrot from './components/PixelCarrot'
 import UserInputMask from './components/UserInputMask'
 import PixelIcon from './components/PixelIcon'
 import ProgressBar from './components/ProgressBar'
+import PixelKeyboard from './components/PixelKeyboard'
 
 import Words from './components/Words'
 import ModeSwitchButton from './components/ModeSwitchButton'
@@ -170,6 +171,8 @@ const App = () => {
             : ''}
         </span>
       </main>
+
+      <PixelKeyboard />
     </div>
   )
 }

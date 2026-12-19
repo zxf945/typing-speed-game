@@ -16,9 +16,26 @@ body {
 }
 
 .app {
+  /* Keyboard geometry is shared with the auto-fit game window below. */
+  --stage-w: min(100%, 1360px);
+  --stage-gap: calc(var(--unit) * 3);
+  --kb-key-h: calc(var(--unit) * 8); /* 32px */
+  --kb-gap: var(--unit); /* 4px */
+  --kb-pad: var(--gutter); /* 8px */
+  --kb-fs: var(--fs-small); /* 12px */
+  --kb-burst: calc(var(--unit) * 11); /* 44px chip travel */
+  --kb-dust-size: 3px;
+  --kb-dur: 720ms;
+  --kb-height: calc(
+    var(--kb-key-h) * 5 + var(--kb-gap) * 4 + var(--kb-pad) * 2 +
+      var(--bw-thick) * 2
+  );
   min-height: 100dvh;
-  display: grid;
-  place-items: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--stage-gap);
   padding: var(--gutter);
 }
 
@@ -38,9 +55,12 @@ body {
 .cabinet {
   display: flex;
   flex-direction: column;
-  width: min(100%, 1360px);
-  height: min(calc(100dvh - var(--gutter) * 2), 980px);
-  min-height: calc(var(--unit) * 150);
+  width: var(--stage-w);
+  height: min(
+    calc(100dvh - var(--gutter) * 2 - var(--stage-gap) - var(--kb-height)),
+    880px
+  );
+  min-height: calc(var(--unit) * 110);
   background: var(--surface);
   border: var(--bw-thick) solid var(--ink);
   box-shadow: var(--shadow-raised) var(--shadow-raised) 0 0 var(--shadow);
@@ -422,6 +442,384 @@ body {
   color: var(--gold-text);
 }
 
+/* ---------- on-screen keyboard: shatter + reassemble ---------- */
+.keyboard {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  box-sizing: border-box;
+  width: var(--stage-w);
+  /* Mirror the cabinet inner width so the deck aligns with .typeboard. */
+  padding-inline: calc(var(--bw-thick) + var(--unit) * 3);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.keyboard__deck {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kb-gap);
+  padding: var(--kb-pad);
+  background: var(--surface-lo);
+  border: var(--bw-thick) solid var(--ink);
+  box-shadow: var(--shadow-raised) var(--shadow-raised) 0 0 var(--shadow);
+}
+
+.keyboard__row {
+  display: flex;
+  gap: var(--kb-gap);
+}
+
+.keyboard__key {
+  position: relative;
+  flex-grow: 0;
+  flex-shrink: 1;
+  flex-basis: 0;
+  min-width: 0;
+  height: var(--kb-key-h);
+}
+
+.keyboard__key.is-hit {
+  z-index: 2;
+}
+
+.keyboard__visual {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.keycap {
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  background: var(--surface);
+  border: var(--bw-thick) solid var(--ink);
+  box-shadow: var(--bevel-raised);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: var(--kb-fs);
+  line-height: 1;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+.keycap--gold {
+  background: var(--gold-1);
+  box-shadow:
+    inset var(--bevel-offset) var(--bevel-offset) 0 0 var(--gold-1),
+    inset calc(-1 * var(--bevel-offset)) calc(-1 * var(--bevel-offset)) 0 0
+      var(--gold-2);
+  color: var(--rabbit-eye);
+}
+
+.keycap--coral {
+  background: var(--coral-1);
+  box-shadow:
+    inset var(--bevel-offset) var(--bevel-offset) 0 0 var(--coral-1),
+    inset calc(-1 * var(--bevel-offset)) calc(-1 * var(--bevel-offset)) 0 0
+      var(--coral-2);
+  color: var(--rabbit-eye);
+}
+
+.keyboard__visual.is-struck .keycap--base {
+  animation: keycap-base var(--kb-dur) step-end both;
+}
+
+.keycap-cracks,
+.keycap-shards,
+.keycap-dust {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.keycap-cracks {
+  animation: keycap-cracks var(--kb-dur) step-end both;
+}
+
+.keycap-cracks svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.keycap-cracks path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1px;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+}
+
+.keycap-shards,
+.keycap-dust {
+  /* Hard pixel drop shadow keeps debris legible over same-colored keys. */
+  filter: drop-shadow(1px 1px 0 var(--ink));
+}
+
+/* Each chip is a clipped copy of the full cap, so borders + glyph split too. */
+.keycap--shard {
+  position: absolute;
+  inset: 0;
+  animation: keycap-shatter var(--kb-dur) step-end both;
+}
+
+.keycap__dust-pixel {
+  position: absolute;
+  width: var(--kb-dust-size);
+  height: var(--kb-dust-size);
+  background: var(--dust-color);
+  animation: keycap-dust var(--kb-dur) step-end both;
+}
+
+.keycap__dust-pixel--sm {
+  width: calc(var(--kb-dust-size) - var(--pixel));
+  height: calc(var(--kb-dust-size) - var(--pixel));
+}
+
+.keycap__dust-pixel--lg {
+  width: calc(var(--kb-dust-size) + var(--pixel));
+  height: calc(var(--kb-dust-size) + var(--pixel));
+}
+
+.keycap-ring {
+  position: absolute;
+  inset: calc(-1 * var(--unit));
+  border: var(--bw-thick) solid var(--highlight);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.keycap-ring--burst {
+  animation: keycap-ring-burst var(--kb-dur) step-end both;
+}
+
+.keycap-ring--reform {
+  animation: keycap-ring-reform var(--kb-dur) step-end both;
+}
+
+@keyframes keycap-base {
+  0% {
+    transform: translateY(1px);
+    opacity: 1;
+  }
+
+  5% {
+    transform: translateY(2px);
+    opacity: 1;
+  }
+
+  10% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+
+  87%,
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes keycap-cracks {
+  0% {
+    opacity: 1;
+  }
+
+  10%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes keycap-shatter {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+    opacity: 0;
+  }
+
+  10% {
+    transform: translate(0, 0) rotate(0deg);
+    opacity: 1;
+  }
+
+  17% {
+    transform: translate(
+        calc(var(--kb-burst) * var(--dx) * 0.34),
+        calc(var(--kb-burst) * var(--dy) * 0.34 - var(--unit) * 0.25)
+      )
+      rotate(calc(var(--rot) * 0.3));
+  }
+
+  25% {
+    transform: translate(
+        calc(var(--kb-burst) * var(--dx) * 0.78),
+        calc(var(--kb-burst) * var(--dy) * 0.78 - var(--unit) * 0.4)
+      )
+      rotate(calc(var(--rot) * 0.8));
+  }
+
+  34% {
+    transform: translate(
+        calc(var(--kb-burst) * var(--dx) * 1.06),
+        calc(var(--kb-burst) * var(--dy) * 1.06 - var(--unit) * 0.35)
+      )
+      rotate(calc(var(--rot) * 1.1));
+  }
+
+  45% {
+    transform: translate(
+        calc(var(--kb-burst) * var(--dx) * 1.16),
+        calc(var(--kb-burst) * var(--dy) * 1.16 - var(--unit) * 0.1)
+      )
+      rotate(calc(var(--rot) * 1.3));
+  }
+
+  56% {
+    transform: translate(
+        calc(var(--kb-burst) * var(--dx) * 1.1),
+        calc(var(--kb-burst) * var(--dy) * 1.1 + var(--unit) * 0.15)
+      )
+      rotate(calc(var(--rot) * 1.36));
+  }
+
+  66% {
+    transform: translate(
+        calc(var(--kb-burst) * var(--dx) * 0.8),
+        calc(var(--kb-burst) * var(--dy) * 0.8)
+      )
+      rotate(calc(var(--rot) * 0.92));
+  }
+
+  76% {
+    transform: translate(
+        calc(var(--kb-burst) * var(--dx) * 0.36),
+        calc(var(--kb-burst) * var(--dy) * 0.36)
+      )
+      rotate(calc(var(--rot) * 0.36));
+  }
+
+  84% {
+    transform: translate(
+        calc(var(--kb-burst) * var(--dx) * 0.06),
+        calc(var(--kb-burst) * var(--dy) * 0.06)
+      )
+      rotate(calc(var(--rot) * 0.06));
+  }
+
+  86% {
+    transform: translate(0, 0) rotate(0deg);
+    opacity: 1;
+  }
+
+  87%,
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+    opacity: 0;
+  }
+}
+
+@keyframes keycap-dust {
+  0%,
+  10% {
+    transform: translate(0, 0) rotate(0deg);
+    opacity: 0;
+  }
+
+  12% {
+    transform: translate(
+        calc(var(--kb-burst) * var(--dx) * 0.16),
+        calc(var(--kb-burst) * var(--dy) * 0.16)
+      )
+      rotate(calc(var(--rot) * 0.25));
+    opacity: 1;
+  }
+
+  28% {
+    transform: translate(
+        calc(var(--kb-burst) * var(--dx) * 1.02),
+        calc(var(--kb-burst) * var(--dy) * 1.02 - var(--unit) * 0.5)
+      )
+      rotate(calc(var(--rot) * 1.1));
+    opacity: 1;
+  }
+
+  46% {
+    transform: translate(
+        calc(var(--kb-burst) * var(--dx) * 1.36),
+        calc(var(--kb-burst) * var(--dy) * 1.36 + var(--unit) * 0.1)
+      )
+      rotate(calc(var(--rot) * 1.7));
+    opacity: 1;
+  }
+
+  62%,
+  100% {
+    transform: translate(
+        calc(var(--kb-burst) * var(--dx) * 1.5),
+        calc(var(--kb-burst) * var(--dy) * 1.5 + var(--unit) * 0.65)
+      )
+      rotate(calc(var(--rot) * 2.3));
+    opacity: 0;
+  }
+}
+
+@keyframes keycap-ring-burst {
+  0% {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+
+  10% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  16% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+
+  24%,
+  100% {
+    opacity: 0;
+    transform: scale(1.18);
+  }
+}
+
+@keyframes keycap-ring-reform {
+  0% {
+    opacity: 0;
+    transform: scale(1.14);
+  }
+
+  84% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+
+  88% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+
+  92% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  96%,
+  100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+}
+
 /* ---------- sprites ---------- */
 .sprite svg {
   display: block;
@@ -442,16 +840,42 @@ body {
   .pixel-bee-wing {
     animation: none !important;
   }
+
+  .keyboard__visual .keycap--base {
+    animation: none !important;
+  }
+
+  .keycap-cracks,
+  .keycap-shards,
+  .keycap-dust,
+  .keycap-ring {
+    display: none;
+  }
+}
+
+@media (max-width: 1024px) {
+  .app {
+    --kb-burst: calc(var(--unit) * 10); /* 40px */
+  }
 }
 
 @media (max-width: 720px) {
-  .cabinet {
-    height: calc(100dvh - var(--rhythm) * 2);
+  .app {
+    --kb-key-h: calc(var(--unit) * 7); /* 28px */
+    --kb-gap: calc(var(--unit) / 2); /* 2px */
+    --kb-pad: var(--unit); /* 4px */
+    --kb-fs: 10px;
+    --kb-burst: calc(var(--unit) * 5.5); /* 22px */
+    --stage-gap: var(--gutter);
   }
 
   .cabinet__body {
     padding: var(--gutter);
     gap: var(--gutter);
+  }
+
+  .keyboard {
+    padding-inline: calc(var(--bw-thick) + var(--gutter));
   }
 
   .typeboard {
@@ -472,6 +896,13 @@ body {
 }
 
 @media (max-width: 480px) {
+  .app {
+    --kb-key-h: calc(var(--unit) * 6); /* 24px */
+    --kb-fs: 8px;
+    --kb-burst: calc(var(--unit) * 4.5); /* 18px */
+    --kb-dust-size: 2px;
+  }
+
   /* keep the HUD on a single row so the typing arena keeps ~3/4 of the height */
   .hud {
     flex-wrap: nowrap;
@@ -493,5 +924,12 @@ body {
 
   .result {
     margin-left: 0;
+  }
+}
+
+@media (max-width: 340px) {
+  .app {
+    --kb-fs: 7px;
+    --kb-burst: calc(var(--unit) * 4); /* 16px */
   }
 }
