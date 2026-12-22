@@ -3,9 +3,10 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
+  "packageManager": "bun@1.5.0",
   "scripts": {
     "dev": "bunx vite dev",
-    "build": "bun run lint_by_bun && vite build",
+    "build": "bun scripts/check-bun-version.js && bun run lint_by_bun && vite build",
     "preview": "vite preview",
     "bun_fmt": "bun fmt --check",
     "bun_lint": "bun lint",
